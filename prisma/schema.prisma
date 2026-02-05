@@ -1,0 +1,183 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ================================
+// BLOQUE 1: JERARQUÍA OPERATIVA
+// ================================
+
+model Group {
+  id                    BigInt    @id @default(autoincrement())
+  name                  String
+  fiscalId              String
+  isActive              Boolean   @default(true)
+  
+  // Branding
+  primaryColor          String?   @default("#1E40AF")
+  secondaryColor        String?   @default("#F59E0B")
+  logoUrl               String?
+  
+  // Auditoría
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime? @updatedAt
+  createdBy             String?
+  updatedBy             String?
+  
+  // Relaciones
+  companies             Company[]
+  users                 User[]
+  
+  @@map("groups")
+}
+
+model Company {
+  id                    BigInt    @id @default(autoincrement())
+  groupId               BigInt
+  commercialName        String
+  legalName             String
+  taxId                 String
+  isActive              Boolean   @default(true)
+  
+  // Branding
+  primaryColor          String?   @default("#1E40AF")
+  secondaryColor        String?   @default("#F59E0B")
+  logoUrl               String?
+  
+  // Auditoría
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime? @updatedAt
+  createdBy             String?
+  updatedBy             String?
+  
+  // Relaciones
+  group                 Group     @relation(fields: [groupId], references: [id])
+  userCompanies         UserCompany[]
+  
+  @@map("companies")
+}
+
+// ================================
+// BLOQUE 2: IDENTIDAD Y ACCESO (IAM)
+// ================================
+
+model Role {
+  id                    Int       @id @default(autoincrement())
+  name                  String
+  description           String?
+  
+  // Auditoría
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime? @updatedAt
+  createdBy             String?
+  updatedBy             String?
+  
+  // Relaciones
+  users                 User[]
+  
+  @@map("roles")
+}
+
+model User {
+  id                    String    @id @default(uuid()) @db.Uuid
+  groupId               BigInt
+  roleId                Int
+  firstName             String
+  lastName              String
+  email                 String    @unique
+  firebaseUid           String?   @unique
+  uses2FA               Boolean   @default(false)
+  approvalStatus        Int       @default(1) @db.SmallInt // 0: Pending, 1: Approved, 2: Rejected
+  isActive              Boolean   @default(true)
+  
+  // Auditoría
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime? @updatedAt
+  createdBy             String?
+  updatedBy             String?
+  
+  // Relaciones
+  group                 Group     @relation(fields: [groupId], references: [id])
+  role                  Role      @relation(fields: [roleId], references: [id])
+  user2FA               User2FA?
+  userCompanies         UserCompany[]
+  userSessions          UserSession[]
+  
+  @@map("users")
+}
+
+model User2FA {
+  id                    BigInt    @id @default(autoincrement())
+  userId                String    @unique @db.Uuid
+  otpSecret             String
+  isVerified            Boolean   @default(false)
+  
+  // Auditoría
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime? @updatedAt
+  createdBy             String?
+  updatedBy             String?
+  
+  // Relaciones
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("user_2fa")
+}
+
+model UserCompany {
+  id                    BigInt    @id @default(autoincrement())
+  userId                String    @db.Uuid
+  companyId             BigInt
+  isActive              Boolean   @default(true)
+  
+  // Auditoría
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime? @updatedAt
+  createdBy             String?
+  updatedBy             String?
+  
+  // Relaciones
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company               Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  
+  // Índice único para evitar duplicados
+  @@unique([userId, companyId])
+  @@map("user_companies")
+}
+
+model UserSession {
+  id                    String    @id @default(uuid()) @db.Uuid
+  userId                String    @db.Uuid
+  deviceFingerprint     String    // Hash único del dispositivo (x-client-hash)
+  deviceType            String    // Web, iOS, Android
+  deviceInfo            Json?     // Info adicional del dispositivo
+  isActive              Boolean   @default(true)
+  lastActivity          DateTime  @default(now())
+  
+  // Tokens
+  refreshToken          String    @unique // Token para refrescar acceso
+  refreshTokenExpiresAt DateTime  // Expiración del refresh token
+  accessTokenJti        String?   // JTI del access token actual
+  
+  // Auditoría
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime? @updatedAt
+  createdBy             String?
+  updatedBy             String?
+  
+  // Relaciones
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Índices para optimización
+  @@unique([userId, deviceFingerprint, deviceType]) // Una sesión por usuario + dispositivo
+  @@index([refreshToken])
+  @@index([userId, isActive])
+  @@map("user_sessions")
+}
