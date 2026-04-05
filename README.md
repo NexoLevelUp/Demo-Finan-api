@@ -76,7 +76,7 @@ Contraseña:  DevDemoBaseFinan1
 ```bash
 curl -X POST http://localhost:3800/bsefinanciera/auth/login \
   -H "Content-Type: application/json" \
-  -H "x-api-token: YvQpVHMdWSDcxhl6lOseBP4EARDy95uc0YStV3mdX4IvAxwP5mMQO8jVtXD6sCv2" \
+  -H "x-api-token: YvQpVHMdWSD" \
   -H "x-app-name: bsefinanciera" \
   -H "x-platform: web" \
   -H "x-app-version: 1.0.0" \
@@ -91,7 +91,7 @@ curl -X POST http://localhost:3800/bsefinanciera/auth/login \
 ```bash
 curl -X POST http://localhost:3800/bsefinanciera/auth/refresh \
   -H "Content-Type: application/json" \
-  -H "x-api-token: YvQpVHMdWSDcxhl6lOseBP4EARDy95uc0YStV3mdX4IvAxwP5mMQO8jVtXD6sCv2" \
+  -H "x-api-token: YvQpVHMdWSDcxhl6lOse" \
   -H "x-app-name: bsefinanciera" \
   -H "x-platform: web" \
   -H "x-app-version: 1.0.0" \
@@ -103,7 +103,7 @@ curl -X POST http://localhost:3800/bsefinanciera/auth/refresh \
 ```bash
 curl -X POST http://localhost:3800/bsefinanciera/auth/logout \
   -H "Authorization: Bearer <accessToken>" \
-  -H "x-api-token: YvQpVHMdWSDcxhl6lOseBP4EARDy95uc0YStV3mdX4IvAxwP5mMQO8jVtXD6sCv2" \
+  -H "x-api-token: YvQpVHMdWSDcxhl6lOseBP4EARDy95 \
   -H "x-app-name: bsefinanciera" \
   -H "x-platform: web" \
   -H "x-app-version: 1.0.0" \
@@ -116,7 +116,7 @@ curl -X POST http://localhost:3800/bsefinanciera/auth/logout \
 ```bash
 curl -X GET "http://localhost:3800/bsefinanciera/empresastatus?empresaId=1&page=1&limit=10" \
   -H "Authorization: Bearer <accessToken>" \
-  -H "x-api-token: YvQpVHMdWSDcxhl6lOseBP4EARDy95uc0YStV3mdX4IvAxwP5mMQO8jVtXD6sCv2" \
+  -H "x-api-token: YvQpVHMdWSDcxhl6lOseBP4EARDy" \
   -H "x-app-name: bsefinanciera" \
   -H "x-platform: web" \
   -H "x-app-version: 1.0.0" \
@@ -227,7 +227,7 @@ Esta API está diseñada para usarse con **Base Financiera Web**.
 ```typescript
 // .env
 REACT_APP_API_URL=http://localhost:3800/bsefinanciera
-REACT_APP_API_TOKEN=YvQpVHMdWSDcxhl6lOseBP4EARDy95uc0YStV3mdX4IvAxwP5mMQO8jVtXD6sCv2
+REACT_APP_API_TOKEN=YvQpVHM
 ```
 
 ---
