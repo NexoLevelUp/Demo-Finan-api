@@ -58,7 +58,7 @@ export class AppModule implements NestModule {
     // Proteger rutas internas  
     consumer
       .apply(InternalRoutesMiddleware)
-      .forRoutes({ path: 'kailash/internal/*path', method: RequestMethod.ALL });
+      .forRoutes({ path: 'bsefinanciera/internal/*path', method: RequestMethod.ALL });
       
    
   }

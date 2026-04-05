@@ -6,11 +6,11 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
-echo -e "${YELLOW}🧪 Test de Logout - Kailash API${NC}"
+echo -e "${YELLOW}🧪 Test de Logout - BS Financiera API${NC}"
 echo "======================================"
 
 # Variables (debes llenar con datos reales)
-BASE_URL="http://localhost:3000"
+BASE_URL="http://localhost:3800"
 TOKEN="tu-token-aqui"
 USER_AGENT="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
 

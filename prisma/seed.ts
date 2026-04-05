@@ -63,8 +63,8 @@ async function main() {
     update: {},
     create: {
       id: grupoId,
-      name: 'Kailash',
-      fiscalId: 'KAI123456789',
+      name: 'Base Financiera',
+      fiscalId: 'BSF123456789',
       isActive: true
     }
   });
@@ -78,9 +78,9 @@ async function main() {
     create: {
       id: empresaId,
       groupId: grupo.id,
-      commercialName: 'ACME1',
-      legalName: 'ACME Corporation S.A. de C.V.',
-      taxId: 'ACM230101ABC',
+      commercialName: 'Base Financiera Demo',
+      legalName: 'Base Financiera S.A. de C.V.',
+      taxId: 'BSF240404ABC',
       isActive: true
     }
   });
@@ -90,6 +90,16 @@ async function main() {
   console.log(`   - ${roles.length} roles`);
   console.log(`   - 1 grupo: ${grupo.name}`);
   console.log(`   - 1 empresa: ${empresa.commercialName}`);
+  
+  console.log(`\n📝 USUARIO DE DEMO (PARA PRUEBAS RÁPIDAS):`);
+  console.log(`   Email: TestsPortafo@devnexup.com`);
+  console.log(`   Contraseña: DevDemoBaseFinan1`);
+  console.log(`   Rol: Administrador`);
+  console.log(`\n⚠️  NOTA: Para usar estas credenciales de demo:`);
+  console.log(`   1. Crea el usuario en Firebase Authentication con email y contraseña`);
+  console.log(`   2. Obtén el firebaseUid de Firebase`);
+  console.log(`   3. Inserta manualmente en BD (tabla users) con ese UID`);
+  console.log(`   4. Crea el registro en tabla user_companies para asignarlo a ACME1`);
 }
 
 main()

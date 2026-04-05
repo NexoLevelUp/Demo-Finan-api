@@ -8,7 +8,7 @@ export class DashboardController {
   constructor(private readonly dashboardService: DashboardService) {}
 
   /**
-   * GET /kailash/empresastatus?empresaId=empresa-123
+   * GET /bsefinanciera/empresastatus?empresaId=empresa-123
    * Obtener el status de la empresa específica con la que está trabajando
    */
   @Get('empresastatus')
@@ -37,7 +37,7 @@ export class DashboardController {
         success: false,
         message: 'El parámetro empresaId es obligatorio',
         error: 'EMPRESA_ID_REQUIRED',
-        example: '/kailash/empresastatus?empresaId=123',
+        example: '/bsefinanciera/empresastatus?empresaId=123',
         timestamp: new Date().toISOString()
       };
     }
@@ -58,7 +58,7 @@ export class DashboardController {
   }
 
   /**
-   * GET /kailash/dashboard/stats
+   * GET /bsefinanciera/dashboard/stats
    * Obtener estadísticas generales del dashboard
    */
   @Get('dashboard/stats')

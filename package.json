@@ -1,8 +1,8 @@
 {
-  "name": "kailash-api",
+  "name": "bsefinanciera-api",
   "version": "0.0.1",
-  "description": "Kailash API - Backend services for Kailash application",
-  "author": "Kailash Team",
+  "description": "BS Financiera API - Backend services for Base Financiera application",
+  "author": "BS Financiera Team",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {

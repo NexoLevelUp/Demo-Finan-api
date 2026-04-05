@@ -34,8 +34,8 @@ export class AuthModule implements NestModule {
     consumer
       .apply(AuthValidationMiddleware)
       .forRoutes(
-        { path: 'kailash/auth/logout', method: RequestMethod.POST },
-        { path: 'kailash/auth/logout-all', method: RequestMethod.POST }
+        { path: 'bsefinanciera/auth/logout', method: RequestMethod.POST },
+        { path: 'bsefinanciera/auth/logout-all', method: RequestMethod.POST }
       );
       
    

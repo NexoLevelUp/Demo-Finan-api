@@ -1,98 +1,241 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 🏦 BS Financiera API - Demo
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+API REST para demostración de integración con **Base Financiera Web**. Sistema de autenticación con Firebase, sesiones seguras y gestión de empresas financieras.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+> **Estado**: 🟢 **DEMO** - Funciona sin base de datos real gracias a datos mockeados
 
-## Description
+---
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 🚀 Inicio Rápido
 
-## Project setup
+### Requisitos
+- **Node.js** 18+ 
+- **npm** o **yarn**
+- Credenciales Firebase (opcional para demo)
+
+### Instalación
 
 ```bash
-$ npm install
+# Clonar repositorio
+git clone https://github.com/NexoLevelUp/Demo-Finan-api.git
+cd Demo-Finan-api
+
+# Instalar dependencias
+npm install
+
+# Configurar ambiente
+cp .env.example .env
 ```
 
-## Compile and run the project
+### Configuración (`.env`)
+
+```env
+# Server
+NODE_ENV=development
+PORT=3800
+HOST=localhost
+
+# API
+API_PREFIX=bsefinanciera
+API_VERSION=v1
+
+# JWT
+JWT_SECRET=<tu-secret-aqui>
+JWT_EXPIRATION=30m
+
+# Firebase (opcional para demo)
+FIREBASE_WEB_API_KEY=<tu-api-key>
+```
+
+### Ejecutar Demo
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+npm start
 ```
 
-## Run tests
+Servidor levantará en: **http://localhost:3800/bsefinanciera**
+
+---
+
+## 📝 Credenciales Demo
+
+Para probar el sistema sin base de datos:
+
+```
+Email:       TestsPortafo@devnexup.com
+Contraseña:  DevDemoBaseFinan1
+```
+
+---
+
+## 🔌 Endpoints Disponibles
+
+### 🔐 Autenticación
+
+#### Login
+```bash
+curl -X POST http://localhost:3800/bsefinanciera/auth/login \
+  -H "Content-Type: application/json" \
+  -H "x-api-token: YvQpVHMdWSDcxhl6lOseBP4EARDy95uc0YStV3mdX4IvAxwP5mMQO8jVtXD6sCv2" \
+  -H "x-app-name: bsefinanciera" \
+  -H "x-platform: web" \
+  -H "x-app-version: 1.0.0" \
+  -H "x-client-hash: test-device-123" \
+  -d '{
+    "email": "TestsPortafo@devnexup.com",
+    "password": "DevDemoBaseFinan1"
+  }'
+```
+
+#### Refresh Token
+```bash
+curl -X POST http://localhost:3800/bsefinanciera/auth/refresh \
+  -H "Content-Type: application/json" \
+  -H "x-api-token: YvQpVHMdWSDcxhl6lOseBP4EARDy95uc0YStV3mdX4IvAxwP5mMQO8jVtXD6sCv2" \
+  -H "x-app-name: bsefinanciera" \
+  -H "x-platform: web" \
+  -H "x-app-version: 1.0.0" \
+  -H "x-client-hash: test-device-123" \
+  -d '{"refreshToken": "abc123..."}'
+```
+
+#### Logout
+```bash
+curl -X POST http://localhost:3800/bsefinanciera/auth/logout \
+  -H "Authorization: Bearer <accessToken>" \
+  -H "x-api-token: YvQpVHMdWSDcxhl6lOseBP4EARDy95uc0YStV3mdX4IvAxwP5mMQO8jVtXD6sCv2" \
+  -H "x-app-name: bsefinanciera" \
+  -H "x-platform: web" \
+  -H "x-app-version: 1.0.0" \
+  -H "x-client-hash: test-device-123"
+```
+
+### 📊 Dashboard
+
+#### Obtener Empresas
+```bash
+curl -X GET "http://localhost:3800/bsefinanciera/empresastatus?empresaId=1&page=1&limit=10" \
+  -H "Authorization: Bearer <accessToken>" \
+  -H "x-api-token: YvQpVHMdWSDcxhl6lOseBP4EARDy95uc0YStV3mdX4IvAxwP5mMQO8jVtXD6sCv2" \
+  -H "x-app-name: bsefinanciera" \
+  -H "x-platform: web" \
+  -H "x-app-version: 1.0.0" \
+  -H "x-client-hash: test-device-123"
+```
+
+---
+
+## 📦 Características
+
+### ✅ Implementado en Demo
+
+- ✅ **Autenticación sin BD** - Login demo funcional sin necesidad de PostgreSQL
+- ✅ **Tokens JWT** - Generación y validación de access/refresh tokens
+- ✅ **Sesiones Simuladas** - Manejo de sesiones sin persistencia
+- ✅ **Dashboard Mock** - Datos de empresas mockeados
+- ✅ **Logout Seguro** - Invalidación de tokens en demo
+- ✅ **Middleware de Seguridad** - Validación de headers y API token
+
+### 🔄 Para Producción (con BD Real)
+
+1. **Conectar PostgreSQL**
+   - Actualizar `DATABASE_URL` en `.env`
+   - Ejecutar migraciones: `npx prisma migrate deploy`
+
+2. **Configurar Firebase**
+   - Crear `firebase-service-account.json`
+   - Configurar `FIREBASE_WEB_API_KEY` en `.env`
+
+3. **Crear Usuarios Reales**
+   ```bash
+   npx prisma db seed
+   ```
+
+---
+
+## 🛠️ Desarrollo
+
+### Scripts Disponibles
 
 ```bash
-# unit tests
-$ npm run test
+# Desarrollo con reload automático
+npm run start:dev
 
-# e2e tests
-$ npm run test:e2e
+# Build para producción
+npm run build
 
-# test coverage
-$ npm run test:cov
+# Tests
+npm run test
+
+# Linting
+npm run lint
+
+# Formatear código
+npm run format
 ```
 
-## Deployment
+---
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## 🔐 Headers Requeridos
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Todos los endpoints requieren estos headers de seguridad:
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+| Header | Valor | Ejemplo |
+|--------|-------|---------|
+| `x-api-token` | Token fijo | `YvQpVHMdWSDcxhl...` |
+| `x-app-name` | bsefinanciera | `bsefinanciera` |
+| `x-platform` | web/ios/android | `web` |
+| `x-app-version` | Versión app | `1.0.0` |
+| `x-client-hash` | Device fingerprint | `device-123` |
+
+---
+
+## 📚 API Routes
+
+```
+POST   /bsefinanciera/auth/login              # Login
+POST   /bsefinanciera/auth/refresh            # Refrescar token
+POST   /bsefinanciera/auth/logout             # Logout sesión actual
+POST   /bsefinanciera/auth/logout-all         # Logout todas las sesiones
+
+GET    /bsefinanciera/empresastatus           # Obtener empresas del usuario
+GET    /bsefinanciera/dashboard/stats         # Estadísticas del dashboard
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+---
 
-## Resources
+## ⚠️ Notas Importantes
 
-Check out a few resources that may come in handy when working with NestJS:
+### Demo Mode
+- No requiere base de datos PostgreSQL
+- Usa datos mockeados que se retornan automáticamente
+- Los tokens se generan en memoria
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+### Limitaciones
+- No persiste datos en BD
+- Las sesiones se resetean al reiniciar servidor
+- Firebase es opcional (solo para demo avanzado)
 
-## Support
+---
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## 🔗 Conexión con Base Financiera Web
 
-## Stay in touch
+Esta API está diseñada para usarse con **Base Financiera Web**.
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+### Configuración en Frontend
 
-## License
+```typescript
+// .env
+REACT_APP_API_URL=http://localhost:3800/bsefinanciera
+REACT_APP_API_TOKEN=YvQpVHMdWSDcxhl6lOseBP4EARDy95uc0YStV3mdX4IvAxwP5mMQO8jVtXD6sCv2
+```
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+---
+
+## 📝 Licencia
+
+MIT © 2026 NexoLevelUp
+
+---
+
+**Última actualización**: 4 de abril de 2026

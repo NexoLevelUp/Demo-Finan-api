@@ -22,7 +22,7 @@ declare global {
 @Injectable()
 export class SecurityMiddleware implements NestMiddleware {
   private readonly VALID_PLATFORMS = ['web', 'ios', 'android'];
-  private readonly REQUIRED_APP_NAME = 'kailash';
+  private readonly REQUIRED_APP_NAME = 'bsefinanciera';
 
   constructor(private readonly configService: ConfigService) {}
 

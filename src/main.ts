@@ -35,8 +35,8 @@ async function bootstrap() {
   // Swagger documentation (protected)
   if (process.env.NODE_ENV === 'development' && process.env.DOCS_ENABLED === 'true') {
     const config = new DocumentBuilder()
-      .setTitle('Kailash API')
-      .setDescription('API documentation for Kailash application')
+      .setTitle('BS Financiera API')
+      .setDescription('API documentation for Base Financiera application')
       .setVersion('1.0')
       .addBearerAuth()
       .build();
@@ -48,7 +48,7 @@ async function bootstrap() {
       swaggerOptions: {
         persistAuthorization: true,
       },
-      customSiteTitle: 'Kailash API Docs',
+      customSiteTitle: 'BS Financiera API Docs',
     });
   }
 
